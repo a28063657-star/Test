@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ногтевой сервис — лендинг</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F4;--ink:#2C2B29;--mut:#6E6B66;--line:#DAD6D0;--pow:#E8DED2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat',Arial,sans-serif;font-weight:300;line-height:1.7}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+.hero{position:relative;overflow:hidden;min-height:88svh;display:grid;place-items:center;text-align:center;padding:48px 24px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(60% 40% at 20% 30%,#fff 0,transparent 60%),radial-gradient(50% 50% at 80% 20%,#E7E4DF 0,transparent 65%),radial-gradient(70% 40% at 60% 85%,#fff 0,transparent 60%),linear-gradient(115deg,#F7F6F4,#E9E6E1 45%,#FBFAF9 60%,#E5E1DB);filter:blur(8px);animation:silk 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.55) 140px,transparent 200px);opacity:.7;animation:slide 30s linear infinite alternate}
+@keyframes silk{to{transform:translate3d(5%,3%,0) rotate(3deg) scale(1.1)}}
+@keyframes slide{to{background-position:300px 0}}
+.hero>div{position:relative;z-index:1;max-width:760px}
+.hero h1{font-size:clamp(52px,13vw,120px);line-height:1;letter-spacing:-.01em}
+.master{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,5vw,30px);color:var(--mut);margin:14px 0 0}
+.sub{font-size:clamp(15px,3.6vw,18px);color:var(--mut);max-width:34em;margin:18px auto 0}
+.rule{width:230px;max-width:60%;height:2px;background:var(--ink);margin:28px auto}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 30px;font:400 15px 'Montserrat',Arial,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:background .35s,color .35s,transform .35s}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--pow);color:var(--ink);transform:translateY(-2px);outline:none}
+section{max-width:880px;margin:0 auto;padding:56px 20px}
+h2{font-size:clamp(34px,8vw,48px);margin-bottom:8px}
+.lead{color:var(--mut);margin:0 0 28px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:17px 14px;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;font-size:16px;color:inherit;text-align:left;cursor:pointer;transition:background .35s,padding-left .35s,color .35s}
+.row:hover,.row:focus-visible{background:rgba(232,222,210,.6);padding-left:24px;outline:none}
+.row .n{display:flex;align-items:center;gap:12px}
+.chk{flex:0 0 18px;height:18px;border:1px solid var(--mut);border-radius:50%;display:grid;place-items:center;font-size:11px;line-height:1;transition:.3s}
+.p{font-weight:500;white-space:nowrap;transform-origin:right center;transition:transform .35s}
+.row:hover .p,.row:focus-visible .p{transform:scale(1.1)}
+.row[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.row[aria-pressed="true"] .chk{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.row[aria-pressed="true"] .chk::after{content:"✓"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:rgba(255,255,255,.6);padding:26px}
+.card svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.3;margin-bottom:14px}
+.card h3{font-size:25px;margin-bottom:6px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+form{display:grid;gap:14px;max-width:520px;margin-bottom:30px}
+label{font-size:14px;color:var(--mut)}
+input,textarea{width:100%;padding:13px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;border-radius:0}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#ok{display:none;padding:14px;border:1px solid var(--ink);background:var(--pow)}
+#picked{margin:0 0 22px;padding:14px 16px;border:1px solid var(--ink);background:var(--pow);font-size:15px}
+#picked:empty{display:none}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.msg{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:20px 22px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:17px;font-weight:400;transition:transform .4s,color .4s}
+.msg::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.msg{z-index:0;isolation:isolate}
+.msg svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .45s}
+.msg:hover,.msg:focus-visible{color:var(--bg);transform:translateY(-3px);outline:none}
+.msg:hover::before,.msg:focus-visible::before{transform:none}
+.msg:hover svg,.msg:focus-visible svg{transform:rotate(-12deg) scale(1.15)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 20px 110px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;transform:translateY(190%);transition:transform .6s cubic-bezier(.2,.7,.2,1);z-index:20;box-shadow:0 10px 30px rgba(44,43,41,.25)}
+.bar.on{transform:none}
+.bar .c{font-size:13px;opacity:.8}
+.bar .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;line-height:1.1}
+.bar .btn{background:var(--pow);color:var(--ink);border-color:var(--pow);padding:12px 20px;font-size:14px}
+.bar .clr{background:none;border:0;color:var(--bg);opacity:.7;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:6px}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.js .rv,.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div>
+    <h1 class="rv">Ногтевой сервис</h1>
+    <p class="master rv">Имя мастера</p>
+    <p class="sub rv">Аккуратный маникюр, укрепление и эстетика в каждом движении</p>
+    <div class="rule rv"></div>
+    <div class="acts rv">
+      <a class="btn" href="#price">Выбрать услугу</a>
+      <a class="btn ghost" href="#booking">Записаться онлайн</a>
+    </div>
+  </div>
+</div>
+
+<section id="price">
+  <h2>Прайс-лист</h2>
+  <p class="lead">Нажмите на нужные услуги: итоговая сумма посчитается сама.</p>
+  <div class="rows" id="list"></div>
+</section>
+
+<section id="why">
+  <h2>Почему выбирают меня</h2>
+  <p class="lead">Три причины, которые называют чаще всего.</p>
+  <div class="cards">
+    <div class="card"><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 6-8"/></svg><h3>Стерильность инструментов</h3><p>Инструменты проходят обработку после каждого клиента и вскрываются при вас.</p></div>
+    <div class="card"><svg viewBox="0 0 32 32"><path d="M16 4c5 6 8 9 8 14a8 8 0 0 1-16 0c0-5 3-8 8-14z"/><path d="M12 19a4 4 0 0 0 4 4"/></svg><h3>Качественные материалы</h3><p>Работаю с проверенными лаками и гель-лаками, которые держатся долго.</p></div>
+    <div class="card"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="21" rx="2"/><path d="M5 12h22M11 3v6M21 3v6"/><path d="M12 19l3 3 5-6"/></svg><h3>Удобная запись</h3><p>Выберите услуги на сайте и напишите в мессенджер: подберём время.</p></div>
+  </div>
+</section>
+
+<section id="booking">
+  <h2>Запись и контакты</h2>
+  <p class="lead">Напишите в удобный мессенджер, и мы подберём время.</p>
+  <p id="picked"></p>
+  <div class="msgs">
+    <a class="msg" href="https://t.me/nailstudio_demo" target="_blank" rel="noopener"><svg viewBox="0 0 26 26"><path d="M23 3L2 11l7 3 2 7 3-4 5 4z"/><path d="M9 14l14-11"/></svg>Telegram</a>
+    <a class="msg" href="viber://chat?number=%2B375000000000"><svg viewBox="0 0 26 26"><path d="M4 5a3 3 0 0 1 3-2l3 5-2 2c1 3 3 5 6 6l2-2 5 3a3 3 0 0 1-2 3C10 21 3 14 4 5z"/></svg>Viber</a>
+    <a class="msg" href="https://ig.me/m/nailstudio_demo" target="_blank" rel="noopener"><svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="6"/><circle cx="13" cy="13" r="4.5"/><circle cx="19" cy="7" r=".8"/></svg>Instagram</a>
+  </div>
+</section>
+<footer>Макет сайта: имя мастера, контакты и ссылки примерные.</footer>
+
+<div class="bar" id="bar" role="region" aria-label="Выбранные услуги">
+  <div><div class="c" id="cnt"></div><div class="t" id="tot"></div></div>
+  <div><button class="clr" id="clr" type="button">Сбросить</button> <a class="btn" id="go" href="#booking">Записаться с выбранными услугами</a></div>
+</div>
+
+<script>
+var S=[["Маникюр классический",25,25],["Маникюр + покрытие лак",30,30],["Маникюр + гель-лак",45,45],["Маникюр + гель-лак + укрепление",50,50],["Наращивание ногтей",70,75],["Снятие гель-лака",10,10],["Ремонт одного ногтя",6,6],["Дизайн сложный (Френч)",10,10],["Дизайн простой",5,5],["Японский маникюр",35,35],["Мужской маникюр",30,30]];
+var sel={};
+function f(a,b){return a.toFixed(2)+(b!==a?"–"+b.toFixed(2):"")+" BYN"}
+var list=document.getElementById("list");
+S.forEach(function(s,i){
+  var b=document.createElement("button");b.type="button";b.className="row";b.setAttribute("aria-pressed","false");
+  b.innerHTML='<span class="n"><span class="chk"></span>'+s[0]+'</span><span class="p">'+f(s[1],s[2])+'</span>';
+  b.onclick=function(){sel[i]=!sel[i];b.setAttribute("aria-pressed",sel[i]?"true":"false");upd()};
+  list.appendChild(b);
+});
+var bar=document.getElementById("bar"),sv=document.getElementById("picked");
+function upd(){
+  var lo=0,hi=0,n=0,names=[];
+  S.forEach(function(s,i){if(sel[i]){lo+=s[1];hi+=s[2];n++;names.push(s[0])}});
+  bar.classList.toggle("on",n>0);
+  document.getElementById("cnt").textContent="Выбрано услуг: "+n;
+  document.getElementById("tot").textContent="Итого "+f(lo,hi);
+  sv.textContent=n?"Вы выбрали: "+names.join(", ")+". Итого: "+f(lo,hi)+". Отправьте этот список в сообщении.":"";
+}
+document.getElementById("clr").onclick=function(){sel={};document.querySelectorAll(".row").forEach(function(r){r.setAttribute("aria-pressed","false")});upd()};
+(function(){
+  document.documentElement.classList.add("js");
+  var els=document.querySelectorAll(".hero .rv,h2,.lead,.row,.card,form,.msg,footer");
+  els.forEach(function(el){
+    el.classList.add("rv");
+    var i=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.style.transitionDelay=Math.min(i,6)*80+"ms";
+    el.addEventListener("transitionend",function(){el.style.transitionDelay="0ms"},{once:true});
+  });
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
